@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D0D0D;
+  --surface: #141414;
+  --surface2: #1A1A1A;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+  --green: #4ADE80;
+  --green-dim: #22C55E;
+  --green-muted: rgba(74,222,128,0.12);
+  --green-muted2: rgba(74,222,128,0.06);
+  --text: #F2F2F2;
+  --text-2: #999;
+  --text-3: #555;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 58px;
+  background: rgba(13,13,13,0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif); font-size: 1.1rem; font-style: italic;
+  color: var(--text); cursor: pointer; letter-spacing: 0.01em;
+}
+.nav-logo span { color: var(--green); }
+.nav-items { display: flex; gap: 2px; list-style: none; }
+.nav-items button {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 400;
+  color: var(--text-2); padding: 6px 14px; border-radius: 6px;
+  transition: color 0.15s, background 0.15s; letter-spacing: 0.01em;
+}
+.nav-items button:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-items button.active { color: var(--green); background: var(--green-muted2); }
+
+/* ── PAGES ── */
+.page { display: none; padding-top: 58px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ═══════════════════════════
+   HOME
+═══════════════════════════ */
+.home-above { 
+  min-height: calc(100vh - 58px);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1100px; margin: 0 auto; padding: 0 2.5rem;
+  gap: 4rem;
+}
+.home-left {}
+.home-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green-muted); border: 1px solid rgba(74,222,128,0.2);
+  border-radius: 100px; padding: 5px 14px 5px 10px;
+  font-size: 0.72rem; font-weight: 500; color: var(--green);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem;
+}
+.home-eyebrow::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+.home-h1 {
+  font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.8rem);
+  line-height: 1.08; font-weight: 400; margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.home-h1 em { font-style: italic; color: var(--green); }
+.home-bio {
+  font-size: 1rem; line-height: 1.8; color: var(--text-2);
+  max-width: 440px; margin-bottom: 2.5rem; font-weight: 300;
+}
+.home-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--green); color: #000; border: none;
+  border-radius: 8px; padding: 11px 22px;
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost {
+  background: none; color: var(--text-2); border: 1px solid var(--border-hover);
+  border-radius: 8px; padding: 11px 22px;
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 400;
+  cursor: pointer; transition: color 0.15s, border-color 0.15s;
+}
+.btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+.home-right {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.mini-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.25rem;
+  cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+}
+.mini-card:hover { border-color: rgba(74,222,128,0.3); transform: translateY(-2px); }
+.mini-card:first-child { grid-column: span 2; }
+.mini-card .mc-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--green-muted); display: flex; align-items: center;
+  justify-content: center; font-size: 1rem; margin-bottom: 0.85rem;
+}
+.mini-card h4 { font-size: 0.88rem; font-weight: 500; margin-bottom: 4px; }
+.mini-card p { font-size: 0.78rem; color: var(--text-2); line-height: 1.55; }
+.mini-card .mc-arrow { font-size: 0.72rem; color: var(--green); margin-top: 0.6rem; display: block; }
+
+/* ═══════════════════════════
+   CV
+═══════════════════════════ */
+.cv-layout { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 6rem; }
+.page-header { margin-bottom: 3.5rem; }
+.page-header .ph-label {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 0.6rem;
+}
+.page-header h2 {
+  font-family: var(--serif); font-size: 2.6rem; font-weight: 400;
+  line-height: 1.1; font-style: italic;
+}
+.page-header .ph-sub { font-size: 0.9rem; color: var(--text-2); margin-top: 0.5rem; }
+
+.cv-grid { display: grid; grid-template-columns: 200px 1fr; gap: 0; }
+.cv-section-name {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-3);
+  padding: 2rem 0 0; position: sticky; top: 80px;
+  align-self: start;
+}
+.cv-section-body { border-top: 1px solid var(--border); padding: 2rem 0; }
+.cv-item { margin-bottom: 2rem; }
+.cv-item:last-child { margin-bottom: 0; }
+.cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cv-title { font-size: 0.95rem; font-weight: 500; }
+.cv-date { font-size: 0.75rem; color: var(--text-3); letter-spacing: 0.04em; }
+.cv-org { font-size: 0.82rem; color: var(--green); margin: 3px 0 6px; }
+.cv-desc { font-size: 0.85rem; color: var(--text-2); line-height: 1.7; }
+.skill-wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 2rem 0; border-top: 1px solid var(--border); }
+.skill-tag {
+  border: 1px solid var(--border-hover); border-radius: 6px;
+  padding: 5px 13px; font-size: 0.78rem; color: var(--text-2);
+  transition: border-color 0.15s, color 0.15s;
+}
+.skill-tag:hover { border-color: rgba(74,222,128,0.3); color: var(--green); }
+
+/* ═══════════════════════════
+   AREA PAGES
+═══════════════════════════ */
+.area-layout { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 6rem; }
+.area-intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem; margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.area-intro-left {}
+.area-intro-right { display: flex; align-items: flex-end; }
+.area-intro-right p { font-size: 1rem; line-height: 1.8; color: var(--text-2); font-weight: 300; }
+
+.proj-list { display: flex; flex-direction: column; gap: 1px; }
+.proj-row {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: start; gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: padding-left 0.2s;
+}
+.proj-row:hover { padding-left: 6px; }
+.proj-row:hover .proj-title { color: var(--green); }
+.proj-title { font-size: 1rem; font-weight: 500; margin-bottom: 4px; transition: color 0.15s; }
+.proj-meta { font-size: 0.78rem; color: var(--text-3); margin-bottom: 8px; }
+.proj-desc { font-size: 0.85rem; color: var(--text-2); line-height: 1.65; }
+.proj-year {
+  font-size: 0.75rem; color: var(--text-3); white-space: nowrap;
+  padding-top: 4px; letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════
+   MEMORIES
+═══════════════════════════ */
+.mem-layout { max-width: 1060px; margin: 0 auto; padding: 4rem 2.5rem 6rem; }
+.mem-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.mf-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 16px;
+  font-family: var(--sans); font-size: 0.78rem; color: var(--text-2);
+  cursor: pointer; transition: all 0.15s;
+}
+.mf-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.mf-btn.active { background: var(--green-muted); border-color: rgba(74,222,128,0.3); color: var(--green); }
+
+.masonry { columns: 3; column-gap: 12px; }
+@media (max-width: 700px) { .masonry { columns: 2; } .home-above { grid-template-columns: 1fr; } .area-intro { grid-template-columns: 1fr; } .cv-grid { grid-template-columns: 1fr; } }
+
+.mem-card {
+  break-inside: avoid; margin-bottom: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.mem-card:hover { border-color: rgba(74,222,128,0.25); transform: translateY(-2px); }
+.mem-thumb {
+  width: 100%; background: var(--surface2);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.mem-card:nth-child(3n+1) .mem-thumb { aspect-ratio: 4/3; }
+.mem-card:nth-child(3n+2) .mem-thumb { aspect-ratio: 3/4; }
+.mem-card:nth-child(3n+3) .mem-thumb { aspect-ratio: 1/1; }
+.mem-thumb-icon { font-size: 1.8rem; opacity: 0.5; }
+.mem-thumb-label { font-size: 0.7rem; color: var(--text-3); }
+.mem-info { padding: 10px 14px 12px; }
+.mem-title { font-size: 0.85rem; font-weight: 500; margin-bottom: 2px; }
+.mem-caption { font-size: 0.75rem; color: var(--text-3); }
+
+.add-photo-note {
+  margin-top: 2rem; padding: 1.5rem 2rem;
+  border: 1px dashed rgba(255,255,255,0.1); border-radius: 12px;
+  font-size: 0.82rem; color: var(--text-3); line-height: 1.8;
+}
+.add-photo-note strong { color: var(--text-2); display: block; margin-bottom: 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Your<span>.</span>Name</div>
+  <ul class="nav-items">
+    <li><button onclick="showPage('home')" id="nav-home" class="active">Home</button></li>
+    <li><button onclick="showPage('cv')" id="nav-cv">CV</button></li>
+    <li><button onclick="showPage('area1')" id="nav-area1">Youth Advocacy</button></li>
+    <li><button onclick="showPage('area2')" id="nav-area2">Gender Equality</button></li>
+    <li><button onclick="showPage('area3')" id="nav-area3">Community Work</button></li>
+    <li><button onclick="showPage('memories')" id="nav-memories">Memories</button></li>
+  </ul>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+  <div class="home-above">
+    <div class="home-left">
+      <div class="home-eyebrow">Available for opportunities</div>
+      <h1 class="home-h1">Your Name<br><em>makes things</em><br>happen.</h1>
+      <p class="home-bio">Advocate. Organiser. Change-maker. Replace this with a sentence or two about who you are and what drives your work — keep it honest and specific.</p>
+      <div class="home-cta-row">
+        <button class="btn-primary" onclick="showPage('cv')">View my CV</button>
+        <button class="btn-ghost" onclick="showPage('memories')">See memories →</button>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="mini-card" onclick="showPage('cv')">
+        <div class="mc-icon">📄</div>
+        <h4>CV & Experience</h4>
+        <p>Education, roles, awards, and the full picture of where I've been and what I've done.</p>
+        <span class="mc-arrow">Open CV →</span>
+      </div>
+      <div class="mini-card" onclick="showPage('area1')">
+        <div class="mc-icon">🌱</div>
+        <h4>Youth Advocacy</h4>
+        <p>Projects working with and for young people.</p>
+        <span class="mc-arrow">Explore →</span>
+      </div>
+      <div class="mini-card" onclick="showPage('area2')">
+        <div class="mc-icon">⚖️</div>
+        <h4>Gender Equality</h4>
+        <p>Research, events, and campaigns for equity.</p>
+        <span class="mc-arrow">Explore →</span>
+      </div>
+      <div class="mini-card" onclick="showPage('area3')">
+        <div class="mc-icon">🤝</div>
+        <h4>Community Work</h4>
+        <p>Grassroots and local work close to home.</p>
+        <span class="mc-arrow">Explore →</span>
+      </div>
+      <div class="mini-card" onclick="showPage('memories')">
+        <div class="mc-icon">📷</div>
+        <h4>Memories</h4>
+        <p>Events, friends, and moments that matter.</p>
+        <span class="mc-arrow">See photos →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CV ══ -->
+<div id="page-cv" class="page">
+  <div class="cv-layout">
+    <div class="page-header">
+      <p class="ph-label">Full history</p>
+      <h2>Curriculum Vitae</h2>
+      <p class="ph-sub">Updated 2025 — replace everything below with your real experience</p>
+    </div>
+
+    <div class="cv-grid">
+      <div class="cv-section-name">Education</div>
+      <div class="cv-section-body">
+        <div class="cv-item">
+          <div class="cv-row"><span class="cv-title">Bachelor of Arts — Your Field</span><span class="cv-date">2020–2024</span></div>
+          <p class="cv-org">Your University, City</p>
+          <p class="cv-desc">Relevant focus, thesis, or highlights from your degree worth mentioning here.</p>
+        </div>
+        <div class="cv-item">
+          <div class="cv-row"><span class="cv-title">High School Diploma</span><span class="cv-date">2016–2020</span></div>
+          <p class="cv-org">Your School, City</p>
+        </div>
+      </div>
+
+      <div class="cv-section-name">Experience</div>
+      <div class="cv-section-body">
+        <div class="cv-item">
+          <div class="cv-row"><span class="cv-title">Role Title</span><span class="cv-date">2023–Present</span></div>
+          <p class="cv-org">Organisation Name</p>
+          <p class="cv-desc">Describe what you did, the impact it had, and what stood out. Specific always reads better than vague.</p>
+        </div>
+        <div class="cv-item">
+          <div class="cv-row"><span class="cv-title">Another Role</span><span class="cv-date">2022–2023</span></div>
+          <p class="cv-org">Another Organisation</p>
+          <p class="cv-desc">A sentence or two about your contribution here.</p>
+        </div>
+      </div>
+
+      <div class="cv-section-name">Awards</div>
+      <div class="cv-section-body">
+        <div class="cv-item">
+          <div class="cv-row"><span class="cv-title">Award Name</span><span class="cv-date">2024</span></div>
+          <p class="cv-org">Awarding Body</p>
+          <p class="cv-desc">What it was for and why it matters.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-wrap">
+      <span class="skill-tag">Public speaking</span>
+      <span class="skill-tag">Research & writing</span>
+      <span class="skill-tag">Community organising</span>
+      <span class="skill-tag">Social media</span>
+      <span class="skill-tag">Event planning</span>
+      <span class="skill-tag">Facilitation</span>
+      <span class="skill-tag">Policy analysis</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AREA 1 ══ -->
+<div id="page-area1" class="page">
+  <div class="area-layout">
+    <div class="area-intro">
+      <div class="area-intro-left">
+        <div class="page-header" style="margin-bottom:0">
+          <p class="ph-label">Work & Projects</p>
+          <h2>Youth Advocacy</h2>
+        </div>
+      </div>
+      <div class="area-intro-right">
+        <p>Replace this with a short personal statement — why this work matters to you, and what your approach looks like. A few honest sentences go a long way.</p>
+      </div>
+    </div>
+    <div class="proj-list">
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Project or Initiative Name</p>
+          <p class="proj-meta">Your Role · Organisation</p>
+          <p class="proj-desc">Describe the project, what you contributed, and what came of it. Be specific — numbers, outcomes, and real moments land better than general claims.</p>
+        </div>
+        <span class="proj-year">2024</span>
+      </div>
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Another Project</p>
+          <p class="proj-meta">Your Role · Organisation</p>
+          <p class="proj-desc">A short description of this work and your role in it.</p>
+        </div>
+        <span class="proj-year">2023</span>
+      </div>
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Speaking Engagement or Event</p>
+          <p class="proj-meta">Speaker · Event Name</p>
+          <p class="proj-desc">What the event was, what you spoke about, and who was in the room.</p>
+        </div>
+        <span class="proj-year">2023</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AREA 2 ══ -->
+<div id="page-area2" class="page">
+  <div class="area-layout">
+    <div class="area-intro">
+      <div class="area-intro-left">
+        <div class="page-header" style="margin-bottom:0">
+          <p class="ph-label">Work & Projects</p>
+          <h2>Gender Equality</h2>
+        </div>
+      </div>
+      <div class="area-intro-right">
+        <p>Your personal statement about this area of work — what draws you to it, what you've been doing, and how you think about it. Speak in your own voice here.</p>
+      </div>
+    </div>
+    <div class="proj-list">
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Campaign or Research Project</p>
+          <p class="proj-meta">Your Role · Organisation</p>
+          <p class="proj-desc">What you did and what it achieved. Readers want to understand your actual contribution, not job-description language.</p>
+        </div>
+        <span class="proj-year">2024</span>
+      </div>
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Another Contribution</p>
+          <p class="proj-meta">Your Role · Organisation</p>
+          <p class="proj-desc">Fill in with your real work here.</p>
+        </div>
+        <span class="proj-year">2023</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AREA 3 ══ -->
+<div id="page-area3" class="page">
+  <div class="area-layout">
+    <div class="area-intro">
+      <div class="area-intro-left">
+        <div class="page-header" style="margin-bottom:0">
+          <p class="ph-label">Work & Projects</p>
+          <h2>Community Work</h2>
+        </div>
+      </div>
+      <div class="area-intro-right">
+        <p>The work that happens close to home — local organising, grassroots projects, and the relationships behind them. Describe your community involvement here in your own words.</p>
+      </div>
+    </div>
+    <div class="proj-list">
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Local Initiative or Group</p>
+          <p class="proj-meta">Your Role · Location</p>
+          <p class="proj-desc">What the work was, who it served, and what your involvement looked like day-to-day.</p>
+        </div>
+        <span class="proj-year">2024</span>
+      </div>
+      <div class="proj-row">
+        <div>
+          <p class="proj-title">Volunteer Work or Partnership</p>
+          <p class="proj-meta">Your Role · Organisation</p>
+          <p class="proj-desc">A short description of this contribution.</p>
+        </div>
+        <span class="proj-year">2022–2023</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MEMORIES ══ -->
+<div id="page-memories" class="page">
+  <div class="mem-layout">
+    <div class="page-header">
+      <p class="ph-label">A living album</p>
+      <h2>Memories</h2>
+      <p class="ph-sub">Events, friends, family — moments worth keeping.</p>
+    </div>
+    <div class="mem-filters">
+      <button class="mf-btn active" onclick="filterMem('all',this)">All</button>
+      <button class="mf-btn" onclick="filterMem('events',this)">Events</button>
+      <button class="mf-btn" onclick="filterMem('friends',this)">Friends & family</button>
+      <button class="mf-btn" onclick="filterMem('travel',this)">Travel</button>
+    </div>
+    <div class="masonry" id="mem-grid">
+      <div class="mem-card" data-cat="events">
+        <div class="mem-thumb"><span class="mem-thumb-icon">📸</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">Event or moment title</p><p class="mem-caption">Where · When</p></div>
+      </div>
+      <div class="mem-card" data-cat="friends">
+        <div class="mem-thumb"><span class="mem-thumb-icon">🌿</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">A good day with good people</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+      <div class="mem-card" data-cat="travel">
+        <div class="mem-thumb"><span class="mem-thumb-icon">✈️</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">Somewhere new</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+      <div class="mem-card" data-cat="events">
+        <div class="mem-thumb"><span class="mem-thumb-icon">🎤</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">Speaking or attending</p><p class="mem-caption">Event name · Year</p></div>
+      </div>
+      <div class="mem-card" data-cat="friends">
+        <div class="mem-thumb"><span class="mem-thumb-icon">🧡</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">Family</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+      <div class="mem-card" data-cat="travel">
+        <div class="mem-thumb"><span class="mem-thumb-icon">🌄</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">Out and about</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+      <div class="mem-card" data-cat="events">
+        <div class="mem-thumb"><span class="mem-thumb-icon">🏅</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">An achievement</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+      <div class="mem-card" data-cat="friends">
+        <div class="mem-thumb"><span class="mem-thumb-icon">☀️</span><span class="mem-thumb-label">Add photo</span></div>
+        <div class="mem-info"><p class="mem-title">A favourite memory</p><p class="mem-caption">Add a caption</p></div>
+      </div>
+    </div>
+    <div class="add-photo-note">
+      <strong>How to add your real photos</strong>
+      Replace each <code>&lt;div class="mem-thumb"&gt;</code> block with <code>&lt;img src="photo.jpg" style="width:100%;display:block;"&gt;</code> and upload your images alongside this file in GitHub. The filters and grid layout will work automatically with real images too.
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-items button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const btn = document.getElementById('nav-' + id);
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function filterMem(cat, btn) {
+  document.querySelectorAll('.mf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.mem-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
